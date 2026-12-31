@@ -1,0 +1,23 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["node", "server/index.mjs"]
+    volumes:
+      - ./server:/app/server:ro
+    environment:
+      - PORT=4000
+      - NODE_ENV=production
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
