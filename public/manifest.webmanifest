@@ -1,0 +1,18 @@
+{
+  "name": "GatiMarg — Intercity Fleet & Operations ERP",
+  "short_name": "GatiMarg",
+  "description": "Enterprise intercity bus fleet, dispatch, depot, finance, cargo, safety, and passenger operations platform.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0d12",
+  "theme_color": "#7f1d1d",
+  "categories": ["business", "productivity", "travel"],
+  "lang": "en",
+  "shortcuts": [
+    { "name": "Operations Command", "short_name": "Ops", "url": "/manager" },
+    { "name": "Conductor ETM", "short_name": "ETM", "url": "/conductor" },
+    { "name": "Book Tickets", "short_name": "Book", "url": "/customer" }
+  ]
+}
