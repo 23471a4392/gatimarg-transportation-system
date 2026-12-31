@@ -73,6 +73,12 @@ import { CorporateShuttleDesk } from '../charter/CorporateShuttleDesk';
 import { DepotFireSafetyConsole } from '../safety/DepotFireSafetyConsole';
 import { ShelterSignageBoard } from '../terminal/ShelterSignageBoard';
 import { CrewKitInventoryManager } from '../inventory/CrewKitInventoryManager';
+import { NationalNetworkCommandHub } from '../dispatch/NationalNetworkCommandHub';
+import { PassengerSupportToolsPanel } from '../passengers/PassengerSupportToolsPanel';
+import { FleetAnalyticsLab } from '../ceo/FleetAnalyticsLab';
+import { FareElasticitySimulator } from '../pricing/FareElasticitySimulator';
+import { ShiftHandoverChecklistPanel } from '../safety/ShiftHandoverChecklistPanel';
+import { RouteDisruptionCommandPanel } from '../dispatch/RouteDisruptionCommandPanel';
 import {
   Bus as BusIcon,
   Users,
@@ -197,6 +203,12 @@ export const ManagerDashboard: React.FC = () => {
     | 'fire_safety'
     | 'shelter_signage'
     | 'crew_kits'
+    | 'network_hub'
+    | 'passenger_tools'
+    | 'kpi_lab'
+    | 'fare_elasticity'
+    | 'shift_handover'
+    | 'disruption_playbook'
     | 'feedback'
   >('overview');
 
@@ -453,6 +465,12 @@ export const ManagerDashboard: React.FC = () => {
             { id: 'fire_safety', label: 'Fire Hydrant & Drills' },
             { id: 'shelter_signage', label: 'Shelter ETA Signage' },
             { id: 'crew_kits', label: 'Crew Kits & Linen' },
+            { id: 'network_hub', label: 'National Network Hub' },
+            { id: 'passenger_tools', label: 'Refunds & EN/TE/HI' },
+            { id: 'kpi_lab', label: 'KPI & Corridor Lab' },
+            { id: 'fare_elasticity', label: 'Fare Elasticity' },
+            { id: 'shift_handover', label: 'Gate Pass Handover' },
+            { id: 'disruption_playbook', label: 'Disruption & Roster' },
             { id: 'feedback', label: `Complaints (${feedback.filter((f) => f.isComplaint).length})` },
           ].map((t) => (
             <button
@@ -1534,6 +1552,12 @@ export const ManagerDashboard: React.FC = () => {
       {activeTab === 'fire_safety' && <DepotFireSafetyConsole />}
       {activeTab === 'shelter_signage' && <ShelterSignageBoard />}
       {activeTab === 'crew_kits' && <CrewKitInventoryManager />}
+      {activeTab === 'network_hub' && <NationalNetworkCommandHub />}
+      {activeTab === 'passenger_tools' && <PassengerSupportToolsPanel />}
+      {activeTab === 'kpi_lab' && <FleetAnalyticsLab />}
+      {activeTab === 'fare_elasticity' && <FareElasticitySimulator />}
+      {activeTab === 'shift_handover' && <ShiftHandoverChecklistPanel />}
+      {activeTab === 'disruption_playbook' && <RouteDisruptionCommandPanel />}
 
       {/* TAB 8: CUSTOMER FEEDBACK & COMPLAINTS (Requirement #25) */}
       {activeTab === 'feedback' && (
