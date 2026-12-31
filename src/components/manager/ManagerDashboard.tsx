@@ -61,6 +61,18 @@ import { LostLuggageCourierPortal } from '../claims/LostLuggageCourierPortal';
 import { DriverWellnessBiometricConsole } from '../safety/DriverWellnessBiometricConsole';
 import { TollExemptionManifestConsole } from '../dispatch/TollExemptionManifestConsole';
 import { PetTransitManifestManager } from '../passengers/PetTransitManifestManager';
+import { DepotSludgeToxicityConsole } from '../workshop/DepotSludgeToxicityConsole';
+import { ParcelFranchiseNetworkManager } from '../cargo/ParcelFranchiseNetworkManager';
+import { LabourComplianceRegister } from '../staff/LabourComplianceRegister';
+import { WifiAdNetworkManager } from '../finance/WifiAdNetworkManager';
+import { BrakeDynamometerConsole } from '../workshop/BrakeDynamometerConsole';
+import { CngCascadeSafetyConsole } from '../workshop/CngCascadeSafetyConsole';
+import { BreakdownRecoveryCenter } from '../dispatch/BreakdownRecoveryCenter';
+import { FuelPilferageMonitor } from '../fuel/FuelPilferageMonitor';
+import { CorporateShuttleDesk } from '../charter/CorporateShuttleDesk';
+import { DepotFireSafetyConsole } from '../safety/DepotFireSafetyConsole';
+import { ShelterSignageBoard } from '../terminal/ShelterSignageBoard';
+import { CrewKitInventoryManager } from '../inventory/CrewKitInventoryManager';
 import {
   Bus as BusIcon,
   Users,
@@ -173,6 +185,18 @@ export const ManagerDashboard: React.FC = () => {
     | 'cleaning'
     | 'wash_plant'
     | 'etp_environment'
+    | 'sludge_toxicity'
+    | 'parcel_franchise'
+    | 'labour_muster'
+    | 'wifi_ads'
+    | 'brake_dyno'
+    | 'cng_cascade'
+    | 'recovery_cranes'
+    | 'fuel_pilferage'
+    | 'corporate_shuttle'
+    | 'fire_safety'
+    | 'shelter_signage'
+    | 'crew_kits'
     | 'feedback'
   >('overview');
 
@@ -417,6 +441,18 @@ export const ManagerDashboard: React.FC = () => {
             { id: 'cleaning', label: `Cleaning (${cleaningTasks.length})` },
             { id: 'wash_plant', label: 'Wash Gantry & ETP' },
             { id: 'etp_environment', label: 'Depot ETP & Sludge' },
+            { id: 'sludge_toxicity', label: 'Sludge Assay & Form-10' },
+            { id: 'parcel_franchise', label: 'Parcel Franchise ERP' },
+            { id: 'labour_muster', label: 'Labour & Gratuity' },
+            { id: 'wifi_ads', label: 'Wi-Fi Ad Network' },
+            { id: 'brake_dyno', label: 'Brake Dyno & ABS' },
+            { id: 'cng_cascade', label: 'CNG Cascade Safety' },
+            { id: 'recovery_cranes', label: 'Recovery Cranes' },
+            { id: 'fuel_pilferage', label: 'Fuel Pilferage' },
+            { id: 'corporate_shuttle', label: 'Corporate Shuttles' },
+            { id: 'fire_safety', label: 'Fire Hydrant & Drills' },
+            { id: 'shelter_signage', label: 'Shelter ETA Signage' },
+            { id: 'crew_kits', label: 'Crew Kits & Linen' },
             { id: 'feedback', label: `Complaints (${feedback.filter((f) => f.isComplaint).length})` },
           ].map((t) => (
             <button
@@ -1486,6 +1522,18 @@ export const ManagerDashboard: React.FC = () => {
       {activeTab === 'etp_environment' && (
         <DepotEtpEnvironmentManager />
       )}
+      {activeTab === 'sludge_toxicity' && <DepotSludgeToxicityConsole />}
+      {activeTab === 'parcel_franchise' && <ParcelFranchiseNetworkManager />}
+      {activeTab === 'labour_muster' && <LabourComplianceRegister />}
+      {activeTab === 'wifi_ads' && <WifiAdNetworkManager />}
+      {activeTab === 'brake_dyno' && <BrakeDynamometerConsole />}
+      {activeTab === 'cng_cascade' && <CngCascadeSafetyConsole />}
+      {activeTab === 'recovery_cranes' && <BreakdownRecoveryCenter />}
+      {activeTab === 'fuel_pilferage' && <FuelPilferageMonitor />}
+      {activeTab === 'corporate_shuttle' && <CorporateShuttleDesk />}
+      {activeTab === 'fire_safety' && <DepotFireSafetyConsole />}
+      {activeTab === 'shelter_signage' && <ShelterSignageBoard />}
+      {activeTab === 'crew_kits' && <CrewKitInventoryManager />}
 
       {/* TAB 8: CUSTOMER FEEDBACK & COMPLAINTS (Requirement #25) */}
       {activeTab === 'feedback' && (
